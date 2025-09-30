@@ -1,0 +1,58 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="row">
+    <div class="col-md-4">
+        <div class="card text-white bg-primary mb-3">
+            <div class="card-body">
+                <h5 class="card-title">Всего мест</h5>
+                <h2 class="card-text">{{ total_cells }}</h2>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-4">
+        <div class="card text-white bg-success mb-3">
+            <div class="card-body">
+                <h5 class="card-title">Свободно</h5>
+                <h2 class="card-text">{{ free_cells }}</h2>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-4">
+        <div class="card text-white bg-warning mb-3">
+            <div class="card-body">
+                <h5 class="card-title">Занято</h5>
+                <h2 class="card-text">{{ occupied_cells }}</h2>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="row mt-4">
+    <div class="col-md-12">
+        <h4>Последние активные договоры</h4>
+        {% if active_contracts %}
+            <div class="list-group">
+                {% for contract in active_contracts %}
+                <div class="list-group-item">
+                    <strong>{{ contract.full_name }}</strong> - Место {{ contract.cell_code }} (с {{ contract.start_date[:10] }})
+                </div>
+                {% endfor %}
+            </div>
+        {% else %}
+            <p class="text-muted">Нет активных договоров</p>
+        {% endif %}
+    </div>
+</div>
+
+<div class="row mt-4">
+    <div class="col-md-6">
+        <div class="d-grid gap-2">
+            <a href="{{ url_for('clients') }}" class="btn btn-outline-primary">📋 Список клиентов</a>
+            <a href="{{ url_for('add_client') }}" class="btn btn-outline-success">➕ Добавить клиента</a>
+            <a href="{{ url_for('storage') }}" class="btn btn-outline-info">🏢 Просмотр склада</a>
+            <a href="{{ url_for('search') }}" class="btn btn-outline-secondary">🔍 Поиск клиентов</a>
+        </div>
+    </div>
+</div>
+{% endblock %}

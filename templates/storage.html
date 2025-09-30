@@ -1,0 +1,26 @@
+{% extends "base.html" %}
+
+{% block content %}
+<h2>Состояние склада</h2>
+
+<div class="row">
+    {% for cell in cells %}
+    <div class="col-md-3 mb-3">
+        <div class="card {% if cell.status == 'occupied' %}bg-warning{% else %}bg-success text-white{% endif %}">
+            <div class="card-body">
+                <h5 class="card-title">Место {{ cell.cell_code }}</h5>
+                <p class="card-text">
+                    {% if cell.status == 'occupied' %}
+                    <strong>Занято</strong><br>
+                    Клиент: {{ cell.full_name }}<br>
+                    С: {{ cell.start_date[:10] }}
+                    {% else %}
+                    <strong>Свободно</strong>
+                    {% endif %}
+                </p>
+            </div>
+        </div>
+    </div>
+    {% endfor %}
+</div>
+{% endblock %}

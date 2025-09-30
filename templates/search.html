@@ -1,0 +1,45 @@
+{% extends "base.html" %}
+
+{% block content %}
+<h2>Поиск клиентов</h2>
+
+<form method="GET" class="mb-4">
+    <div class="input-group">
+        <input type="text" name="q" class="form-control" 
+               placeholder="Поиск по ФИО, телефону или автомобилю" 
+               value="{{ query }}">
+        <button type="submit" class="btn btn-primary">Найти</button>
+    </div>
+</form>
+
+{% if query %}
+    {% if clients %}
+        <h5>Результаты поиска для "{{ query }}":</h5>
+        <table class="table table-striped">
+            <thead>
+                <tr>
+                    <th>ФИО</th>
+                    <th>Телефон</th>
+                    <th>Автомобиль</th>
+                    <th>Действия</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for client in clients %}
+                <tr>
+                    <td>{{ client.full_name }}</td>
+                    <td>{{ client.phone }}</td>
+                    <td>{{ client.car_model or '-' }}</td>
+                    <td>
+                        <a href="{{ url_for('client_detail', client_id=client.id) }}" 
+                           class="btn btn-sm btn-outline-primary">Подробнее</a>
+                    </td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    {% else %}
+        <div class="alert alert-info">Клиенты не найдены</div>
+    {% endif %}
+{% endif %}
+{% endblock %}

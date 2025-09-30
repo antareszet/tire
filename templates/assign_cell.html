@@ -1,0 +1,28 @@
+{% extends "base.html" %}
+
+{% block content %}
+<h2>Принять шины на хранение</h2>
+<p><strong>Клиент:</strong> {{ client.full_name }}</p>
+
+<form method="POST">
+    <div class="mb-3">
+        <label for="cell_id" class="form-label">Выберите место для хранения *</label>
+        <select class="form-control" id="cell_id" name="cell_id" required>
+            <option value="">-- Выберите место --</option>
+            {% for cell in free_cells %}
+            <option value="{{ cell.id }}">Место {{ cell.cell_code }}</option>
+            {% endfor %}
+        </select>
+        <small class="form-text text-muted">Доступно {{ free_cells|length }} свободных мест</small>
+    </div>
+    
+    <div class="mb-3">
+        <label for="notes" class="form-label">Примечание (опционально)</label>
+        <textarea class="form-control" id="notes" name="notes" rows="3" 
+                  placeholder="Например: 4 летние шины R16 в пакетах"></textarea>
+    </div>
+    
+    <button type="submit" class="btn btn-primary">Принять на хранение</button>
+    <a href="{{ url_for('client_detail', client_id=client.id) }}" class="btn btn-secondary">Отмена</a>
+</form>
+{% endblock %}

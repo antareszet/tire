@@ -1,0 +1,93 @@
+{% extends "base.html" %}
+
+{% block content %}
+<h2>Добавить нового клиента</h2>
+
+<form method="POST">
+    <div class="row">
+        <div class="col-md-6">
+            <h5>Основная информация</h5>
+
+            <div class="mb-3">
+                <label for="full_name" class="form-label">ФИО *</label>
+                <input type="text" class="form-control" id="full_name" name="full_name" required>
+            </div>
+
+            <div class="mb-3">
+                <label for="phone" class="form-label">Телефон *</label>
+                <input type="tel" class="form-control" id="phone" name="phone" required>
+            </div>
+
+            <div class="mb-3">
+                <label for="email" class="form-label">Email</label>
+                <input type="email" class="form-control" id="email" name="email">
+            </div>
+
+            <div class="mb-3">
+                <label for="address" class="form-label">Адрес проживания</label>
+                <input type="text" class="form-control" id="address" name="address">
+            </div>
+        </div>
+
+        <div class="col-md-6">
+            <h5>Автомобиль</h5>
+
+            <div class="mb-3">
+                <label for="car_model" class="form-label">Модель автомобиля</label>
+                <input type="text" class="form-control" id="car_model" name="car_model">
+            </div>
+
+            <div class="mb-3">
+                <label for="car_number" class="form-label">Госномер</label>
+                <input type="text" class="form-control" id="car_number" name="car_number" placeholder="А123БВ777">
+            </div>
+        </div>
+    </div>
+
+    <div class="row mt-3">
+        <div class="col-md-6">
+            <h5>Паспортные данные</h5>
+
+            <div class="row">
+                <div class="col-md-6">
+                    <div class="mb-3">
+                        <label for="passport_series" class="form-label">Серия паспорта</label>
+                        <input type="text" class="form-control" id="passport_series" name="passport_series" maxlength="4">
+                    </div>
+                </div>
+                <div class="col-md-6">
+                    <div class="mb-3">
+                        <label for="passport_number" class="form-label">Номер паспорта</label>
+                        <input type="text" class="form-control" id="passport_number" name="passport_number" maxlength="6">
+                    </div>
+                </div>
+            </div>
+
+            <div class="mb-3">
+                <label for="passport_issued_by" class="form-label">Кем выдан</label>
+                <input type="text" class="form-control" id="passport_issued_by" name="passport_issued_by">
+            </div>
+
+            <div class="mb-3">
+                <label for="passport_issue_date" class="form-label">Дата выдачи</label>
+                <input type="date" class="form-control" id="passport_issue_date" name="passport_issue_date">
+            </div>
+        </div>
+
+        <div class="col-md-6">
+            <h5>Дополнительно</h5>
+
+            <div class="mb-3">
+                <label for="notes" class="form-label">Примечания</label>
+                <textarea class="form-control" id="notes" name="notes" rows="4"
+                          placeholder="Дополнительная информация о клиенте..."></textarea>
+            </div>
+        </div>
+    </div>
+
+    <div class="mt-4">
+        <button type="submit" class="btn btn-primary">Сохранить клиента</button>
+        <a href="{{ url_for('clients') }}" class="btn btn-secondary">Отмена</a>
+    </div>
+</form>
+{% endblock %}

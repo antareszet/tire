@@ -1,0 +1,30 @@
+{% extends "base.html" %}
+
+{% block content %}
+<h2>Добавить нового клиента</h2>
+
+<form method="POST">
+    <div class="mb-3">
+        <label for="full_name" class="form-label">ФИО *</label>
+        <input type="text" class="form-control" id="full_name" name="full_name" required>
+    </div>
+
+    <div class="mb-3">
+        <label for="phone" class="form-label">Телефон *</label>
+        <input type="tel" class="form-control" id="phone" name="phone" required>
+    </div>
+
+    <div class="mb-3">
+        <label for="email" class="form-label">Email</label>
+        <input type="email" class="form-control" id="email" name="email">
+    </div>
+
+    <div class="mb-3">
+        <label for="car_model" class="form-label">Модель автомобиля</label>
+        <input type="text" class="form-control" id="car_model" name="car_model">
+    </div>
+
+    <button type="submit" class="btn btn-primary">Сохранить</button>
+    <a href="{{ url_for('clients') }}" class="btn btn-secondary">Отмена</a>
+</form>
+{% endblock %}
